@@ -1,0 +1,6 @@
+{
+  "name": "VIRASAT",
+  "description": "An AI-powered living museum of traditional knowledge, preserving humanity's cultural heritage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

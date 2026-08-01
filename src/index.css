@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#FDFCF8] text-[#2D2D2D] font-sans;
+  }
+  .serif {
+    font-family: Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .bg-ivory { @apply bg-[#FDFCF8]; }
+  .bg-sand { @apply bg-[#F5F2ED]; }
+  .bg-terracotta { @apply bg-[#C05A3D]; }
+  .bg-forest { @apply bg-[#2D4739]; }
+  .text-gold { @apply text-[#D4AF37]; }
+  .text-bronze { @apply text-[#967444]; }
+  .text-charcoal { @apply text-[#2D2D2D]; }
+  .rounded-card { @apply rounded-[28px]; }
+}
