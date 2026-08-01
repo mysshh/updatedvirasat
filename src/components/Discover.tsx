@@ -3,9 +3,27 @@ import { useState, useEffect } from 'react';
 
 export default function Discover() {
   const [dailyDiscovery, setDailyDiscovery] = useState({
-    title: "The Indigo Secrets of the Thar Desert",
-    description: "Explore the 14th-century dabu printing technique where mud meets moonlight to create depth."
+    title: "Loading...",
+    description: "Curating your daily dose of heritage..."
   });
+
+  useEffect(() => {
+    async function fetchCurator() {
+        const response = await fetch('/api/curator', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userHistory: ['traditional-printing'] })
+        });
+        const data = await response.json();
+        if (data.suggestion) {
+            setDailyDiscovery({
+                title: "Curator's Suggestion",
+                description: data.suggestion
+            });
+        }
+    }
+    fetchCurator();
+  }, []);
 
   return (
     <div className="bg-ivory pb-20">
