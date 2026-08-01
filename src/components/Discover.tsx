@@ -1,6 +1,12 @@
 import { motion } from 'motion/react';
+import { useState, useEffect } from 'react';
 
 export default function Discover() {
+  const [dailyDiscovery, setDailyDiscovery] = useState({
+    title: "The Indigo Secrets of the Thar Desert",
+    description: "Explore the 14th-century dabu printing technique where mud meets moonlight to create depth."
+  });
+
   return (
     <div className="bg-ivory pb-20">
       {/* Hero */}
@@ -14,8 +20,8 @@ export default function Discover() {
         
         <div className="absolute bottom-20 left-20 max-w-3xl text-white">
           <span className="text-sm tracking-[0.3em] uppercase text-gold font-medium">Today's Discovery</span>
-          <h1 className="text-7xl font-serif mt-6 leading-tight">The Indigo Secrets of the Thar Desert</h1>
-          <p className="mt-8 text-xl opacity-90 max-w-2xl font-light">Explore the 14th-century dabu printing technique where mud meets moonlight to create depth.</p>
+          <h1 className="text-7xl font-serif mt-6 leading-tight">{dailyDiscovery.title}</h1>
+          <p className="mt-8 text-xl opacity-90 max-w-2xl font-light">{dailyDiscovery.description}</p>
           <button className="mt-10 px-8 py-4 bg-terracotta text-white rounded-full text-sm uppercase tracking-widest hover:bg-forest transition-colors">Enter Living Museum</button>
         </div>
       </motion.section>
