@@ -1,3 +1,11 @@
+import { PageTransition } from "./motion/PageTransition";
+import { CommunityHub } from "./community/CommunityHub";
+
 export default function Community() {
-  return <div className="p-8 text-charcoal serif">Community Section</div>;
+  return (
+    <PageTransition>
+        <CommunityHub />
+    </PageTransition>
+  );
 }
+

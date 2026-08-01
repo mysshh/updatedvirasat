@@ -15,10 +15,15 @@ async function startServer() {
     const { userHistory } = req.body;
     try {
         const { GoogleGenAI } = await import("@google/genai");
-        const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
-        const model = ai.getGenerativeModel({ model: "gemini-2.0-flash" });
-        const result = await model.generateContent(`Act as a museum curator. User history: ${JSON.stringify(userHistory)}. Suggest a next discovery for them in the style of Virasat.`);
-        res.json({ suggestion: result.text() });
+        const ai = new GoogleGenAI({ 
+          apiKey: process.env.GEMINI_API_KEY!,
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+        });
+        const result = await ai.models.generateContent({
+          model: "gemini-3.6-flash",
+          contents: `Act as a museum curator. User history: ${JSON.stringify(userHistory)}. Suggest a next discovery for them in the style of Virasat.`
+        });
+        res.json({ suggestion: result.text });
     } catch (error) {
         res.status(500).json({ error: "Curator failed" });
     }

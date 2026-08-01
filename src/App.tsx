@@ -3,25 +3,30 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Navbar from './components/layout/Navbar';
-import Discover from './components/Discover';
-import Explore from './components/Explore';
-import Preserve from './components/Preserve';
-import Community from './components/Community';
-import YourMuseum from './components/YourMuseum';
+import { GlassNav } from './components/ui/GlassNav';
+import { CinematicHero } from './components/hero/CinematicHero';
+import { InteractiveMap } from './components/map/InteractiveMap';
+import { Discover } from './components/Discover';
+import { PageTransition } from './components/motion/PageTransition';
 
 export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-ivory">
-        <Navbar />
-        <main className="pt-24">
+        <GlassNav />
+        <main>
           <Routes>
-            <Route path="/" element={<Discover />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/preserve" element={<Preserve />} />
-            <Route path="/community" element={<Community />} />
-            <Route path="/your-museum" element={<YourMuseum />} />
+            <Route path="/" element={
+                <PageTransition>
+                    <CinematicHero />
+                    <InteractiveMap />
+                </PageTransition>
+            } />
+            <Route path="/discover" element={
+                <PageTransition>
+                    <Discover />
+                </PageTransition>
+            } />
           </Routes>
         </main>
       </div>
