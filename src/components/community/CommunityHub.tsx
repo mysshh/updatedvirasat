@@ -3,6 +3,7 @@ import { useRef, useEffect, useState } from "react";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ContributorCard } from "./ContributorCard";
 import { CTAButton } from "../ui/CTAButton";
+import { BookOpen, Mic, Utensils, Image as ImageIcon } from "lucide-react";
 
 const Stat = ({ label, value }: { label: string; value: number }) => {
   const ref = useRef(null);
@@ -56,6 +57,22 @@ export const CommunityHub = () => {
             </div>
         </div>
       </section>
+
+      <section className="max-w-7xl mx-auto px-6 mb-24">
+        <SectionHeading title="Recently Preserved" />
+        <div className="flex gap-6 overflow-x-auto pb-6">
+            {[1, 2, 3, 4, 5].map(i => (
+            <div key={i} className="min-w-[280px] bg-white p-6 rounded-lg border border-warmSand">
+                <div className="flex items-center gap-2 text-bronze mb-2">
+                    <BookOpen size={16} />
+                    <span className="text-xs uppercase">Story</span>
+                </div>
+                <h4 className="font-display text-lg mb-1">Traditional Weaving Technique</h4>
+                <p className="text-sm text-charcoal/60">by Ananya Devi • Kerala • Aug 1, 2026</p>
+            </div>
+            ))}
+        </div>
+      </section>
       
       <section className="max-w-7xl mx-auto px-6 mb-24">
         <div className="bg-warmSand p-12 rounded-lg text-center">
@@ -64,6 +81,25 @@ export const CommunityHub = () => {
                 <div className="h-full bg-bronze rounded-full" style={{ width: '65%' }} />
             </div>
             <CTAButton variant="primary">Contribute</CTAButton>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 mb-24">
+        <SectionHeading title="Community Collections" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+                { title: "Forgotten Recipes of Bengal", curator: "Ananya Devi", count: 12 },
+                { title: "Women Healers of India", curator: "Meena Limbu", count: 8 },
+                { title: "Sacred Groves of the South", curator: "Rohan Singh", count: 15 }
+            ].map(c => (
+                <div key={c.title} className="bg-ivory border border-warmSand p-6 rounded-lg">
+                    <h4 className="font-display text-xl mb-2">{c.title}</h4>
+                    <p className="text-sm text-charcoal/70 mb-4">Curated by {c.curator} • {c.count} items</p>
+                    <div className="flex -space-x-2">
+                        {[1,2,3].map(i => <img key={i} src={`https://picsum.photos/seed/${c.title}${i}/40/40`} className="w-10 h-10 rounded-full border-2 border-ivory" alt="thumbnail" />)}
+                    </div>
+                </div>
+            ))}
         </div>
       </section>
     </div>
